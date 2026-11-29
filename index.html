@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>信号与系统 · 期末复习网站</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">信号与系统 · 期末复习</div>
+  <div class="countdown" id="countdown">考试倒计时加载中…</div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar">
+    <button class="nav-item active" data-view="home">首页概览</button>
+    <button class="nav-item" data-view="knowledge">基础知识讲解</button>
+    <button class="nav-item" data-view="practice">题库练习（上传原题）</button>
+    <button class="nav-item" data-view="extra">扩展题目</button>
+    <button class="nav-item" data-view="wrong">错题回顾</button>
+    <div class="side-stats" id="sideStats"></div>
+  </nav>
+
+  <main class="main" id="main">
+    <!-- 首页 -->
+    <section class="view" id="view-home">
+      <h1>信号与系统 复习概览</h1>
+      <p class="lead">依据三份复习题（单选 65、判断 48、简答 27）整理：左侧先看基础知识，再进题库练习；答错的题自动进入错题回顾。</p>
+      <div class="card-grid" id="homeCards"></div>
+      <div class="card note">
+        <h3>复习建议（到考试前）</h3>
+        <ol>
+          <li>先通读 6 个知识模块，记住定义、典型波形和常用变换对。</li>
+          <li>按单选 → 判断 → 简答顺序刷题；每题先自己选/写，再看解析。</li>
+          <li>简答重点：卷积时移、特征根求齐次解、傅里叶/拉普拉斯基本变换对、抽样频率计算、零点极点与收敛域。</li>
+          <li>错题回顾只重做答错题目，直到全部掌握。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 知识讲解 -->
+    <section class="view hidden" id="view-knowledge"></section>
+
+    <!-- 题库 -->
+    <section class="view hidden" id="view-practice">
+      <div class="toolbar">
+        <div class="chips" id="practiceChips">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="choice">单选</button>
+          <button class="chip" data-filter="judge">判断</button>
+          <button class="chip" data-filter="short">简答</button>
+        </div>
+        <input type="text" id="searchBox" class="search" placeholder="搜索题干关键词…">
+      </div>
+      <div id="practiceList"></div>
+    </section>
+
+    <!-- 扩展 -->
+    <section class="view hidden" id="view-extra">
+      <p class="lead">下面是围绕考纲自编的扩展题，覆盖单选、判断、简答；用于原题练完后巩固。</p>
+      <div id="extraList"></div>
+    </section>
+
+    <!-- 错题 -->
+    <section class="view hidden" id="view-wrong">
+      <div class="toolbar">
+        <div class="chips" id="wrongChips">
+          <button class="chip active" data-filter="all">全部错题</button>
+        </div>
+        <button class="chip plain" id="clearWrong">清空错题记录</button>
+      </div>
+      <div id="wrongList"></div>
+    </section>
+  </main>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
